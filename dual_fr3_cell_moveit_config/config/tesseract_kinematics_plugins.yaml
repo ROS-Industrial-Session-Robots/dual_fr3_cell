@@ -1,0 +1,43 @@
+# Tesseract kinematics for the arm groups of dual_fr3_cell.srdf, e.g. for revised_planning_server
+# (KINEMATICS_PLUGINS_FILE). KDL is numeric: Tesseract's OMPL and Descartes planners seed it with
+# zeros, where the FR3 is singular, so Cartesian goals need TrajOpt. both_arms has no solver.
+kinematic_plugins:
+  search_paths: []
+  search_libraries:
+    - tesseract_kinematics_kdl_factories
+
+  fwd_kin_plugins:
+    left_arm:
+      default: KDLFwdKinChain
+      plugins:
+        KDLFwdKinChain:
+          class: KDLFwdKinChainFactory
+          config:
+            base_link: left_base
+            tip_link: left_fr3_hand_tcp
+    right_arm:
+      default: KDLFwdKinChain
+      plugins:
+        KDLFwdKinChain:
+          class: KDLFwdKinChainFactory
+          config:
+            base_link: right_base
+            tip_link: right_fr3_hand_tcp
+
+  inv_kin_plugins:
+    left_arm:
+      default: KDLInvKinChainLMA
+      plugins:
+        KDLInvKinChainLMA:
+          class: KDLInvKinChainLMAFactory
+          config:
+            base_link: left_base
+            tip_link: left_fr3_hand_tcp
+    right_arm:
+      default: KDLInvKinChainLMA
+      plugins:
+        KDLInvKinChainLMA:
+          class: KDLInvKinChainLMAFactory
+          config:
+            base_link: right_base
+            tip_link: right_fr3_hand_tcp

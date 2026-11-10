@@ -14,13 +14,17 @@ and Franka's own franka_fr3_moveit_config (franka_ros2).
   fingers). Finger joints added (0.2 m/s from the URDF).
 * ``initial_positions.yaml``: Franka's ready pose for both arms and closed hands, as floats. All
   zeros was outside the FR3 limits of joint4 and joint6.
-* SRDF: hand groups ``left_hand`` and ``right_hand`` as in franka_description
-  (``franka_hand.srdf.xacro``, ``finger_joint2`` passive). End effectors attached to
+* SRDF: hand groups ``left_hand`` and ``right_hand`` with the links of franka_description
+  (``franka_hand.srdf.xacro``, ``finger_joint2`` is a mimic joint). End effectors attached to
   ``*_fr3_hand_tcp`` with the arm as parent group; they pointed at ``world`` with the arm as
   gripper group. Group states ``ready`` (arms) and ``open`` / ``close`` (hands).
-* SRDF: group ``both_arms`` (subgroups ``left_arm`` and ``right_arm``) with group state ``ready``,
-  for planning both arms in one motion. No kinematics solver of its own: MoveIt uses the solvers
-  of the two arm groups, which is exact because the arms share no joints.
+* SRDF: group ``both_arms`` (the chains of ``left_arm`` and ``right_arm``) with group state
+  ``ready``, for planning both arms in one motion. No kinematics solver of its own: MoveIt uses
+  the solvers of the two arm groups, which is exact because the arms share no joints.
+* SRDF readable by Tesseract, which allows one element type per group and no subgroups: hand
+  groups with links only, ``both_arms`` as two chains.
+* ``tesseract_kinematics_plugins.yaml``: KDL kinematics of ``left_arm`` and ``right_arm`` for the
+  Tesseract planning server.
 * ros2_control: finger joints (``finger_joint1`` commanded, ``finger_joint2`` mimic).
 * Controllers: ``left_hand_controller`` and ``right_hand_controller``
   (``position_controllers/GripperActionController``, MoveIt ``GripperCommand`` on ``gripper_cmd``).

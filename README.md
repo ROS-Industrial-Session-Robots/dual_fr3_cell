@@ -47,7 +47,7 @@ ros2 launch dual_fr3_cell_moveit_config demo.launch.py
 
 ## Descriptions image
 
-`dual_fr3_cell_descriptions:jazzy` is a data-only image (`FROM scratch`) with the description as one ament prefix in `/opt/robot_descriptions`: the cell package, the MoveIt config (SRDF), `franka_description`, `example_table_description`, and the apt packages they declare. Other containers mount it read-only instead of building the descriptions themselves, e.g. `revised_planning_server` (`ROBOT_DESCRIPTIONS_IMAGE` in its `docker/.env`):
+`dual_fr3_cell_descriptions:jazzy` is a data-only image (`FROM scratch`) with the description as one ament prefix in `/opt/robot_descriptions`: the cell package, the MoveIt config (SRDF), `franka_description`, `example_table_description`, and the apt packages they declare. Other containers mount it read-only instead of building the descriptions themselves, e.g. `revised_planning_server` (`ROBOT_DESCRIPTIONS_IMAGE` in its `docker/.env`). [`docker/robot.env`](docker/robot.env), installed as `/opt/robot_descriptions/robot.env`, tells those containers how to load the robot: URDF, SRDF and the Tesseract kinematics (`dual_fr3_cell_moveit_config/config/tesseract_kinematics_plugins.yaml`; Cartesian goals need `TrajOptPipeline`):
 
 ```bash
 cd docker

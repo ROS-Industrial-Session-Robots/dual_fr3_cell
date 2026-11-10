@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<robot name="dual_fr3_cell" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find dual_fr3_cell_description)/urdf/dual_fr3_cell_macro.xacro"/>
+
+  <!-- FR3 variant as in franka_description (Desk: Arm3R = fr3, Arm3Rv2 = fr3v2, Arm3Rv2.1 = fr3v2_1) -->
+  <xacro:arg name="robot_type" default="fr3"/>
+  <!-- End effector on both flanges: franka_hand or cobot_pump; hand:=false for none -->
+  <xacro:arg name="hand" default="true"/>
+  <xacro:arg name="ee_id" default="franka_hand"/>
+  <!-- Arm bases relative to the center of the tabletop (z=0 is the top surface) -->
+  <xacro:arg name="left_xyz" default="0 0.4 0"/>
+  <xacro:arg name="left_rpy" default="0 0 0"/>
+  <xacro:arg name="right_xyz" default="0 -0.4 0"/>
+  <xacro:arg name="right_rpy" default="0 0 0"/>
+
+  <link name="world"/>
+
+  <xacro:dual_fr3_cell
+    parent="world"
+    robot_type="$(arg robot_type)"
+    hand="$(arg hand)"
+    ee_id="$(arg ee_id)"
+    left_xyz="$(arg left_xyz)"
+    left_rpy="$(arg left_rpy)"
+    right_xyz="$(arg right_xyz)"
+    right_rpy="$(arg right_rpy)">
+    <!-- Tabletop height of example_table, so z=0 in world is the floor -->
+    <origin xyz="0 0 0.81705" rpy="0 0 0"/>
+  </xacro:dual_fr3_cell>
+</robot>

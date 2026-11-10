@@ -1,0 +1,13 @@
+services:
+  # Data-only image with the descriptions, mounted read-only by other containers
+  # (e.g. revised_planning_server). Only built, never started:
+  #   docker compose --profile descriptions build dual_fr3_cell_descriptions
+  dual_fr3_cell_descriptions:
+    build:
+      context: ..
+      dockerfile: docker/descriptions.Dockerfile
+      ssh:
+        - default
+    image: dual_fr3_cell_descriptions:jazzy
+    profiles:
+      - descriptions

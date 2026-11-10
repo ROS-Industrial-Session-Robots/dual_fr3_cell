@@ -1,0 +1,9 @@
+repositories:
+  franka_description:
+    type: git
+    url: https://github.com/frankarobotics/franka_description.git
+    version: 2.9.0
+  example_table_description:
+    type: git
+    url: git@github.com:ISW-IPA-Collaboration/example_table_description.git
+    version: main

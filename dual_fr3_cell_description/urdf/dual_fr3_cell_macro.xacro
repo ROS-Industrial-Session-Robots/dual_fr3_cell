@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find example_table_description)/urdf/table_example_macro.xacro"/>
+  <xacro:include filename="$(find franka_description)/robots/common/franka_robot.xacro"/>
+
+  <!-- Two Franka FR3 arms side by side on example_table, both facing +x.
+       franka_description prefixes the links and joints with the arm prefix and the robot type,
+       e.g. left_fr3_link0 ... left_fr3_link8, left_fr3_hand_tcp, left_fr3_joint1 ... -->
+  <xacro:macro name="dual_fr3_cell" params="
+    parent
+    *origin
+    robot_type:=fr3
+    hand:=true
+    ee_id:=franka_hand
+    left_xyz:='0 0.4 0'
+    left_rpy:='0 0 0'
+    right_xyz:='0 -0.4 0'
+    right_rpy:='0 0 0'">
+
+    <link name="cell_origin"/>
+    <joint name="cell_origin_joint" type="fixed">
+      <xacro:insert_block name="origin"/>
+      <parent link="${parent}"/>
+      <child link="cell_origin"/>
+    </joint>
+
+    <!-- Center the tabletop on cell_origin. Its top surface is z=0. -->
+    <xacro:example_table parent="cell_origin">
+      <origin xyz="-0.75 -0.775 0" rpy="0 0 0"/>
+    </xacro:example_table>
+
+    <!-- One arm with its end effector. franka_robot creates the ${side}_base link itself,
+         this joint places it on the tabletop (relative to cell_origin). -->
+    <xacro:macro name="fr3_on_table" params="side xyz rpy">
+      <joint name="${side}_base_joint" type="fixed">
+        <parent link="cell_origin"/>
+        <child link="${side}_base"/>
+        <origin xyz="${xyz}" rpy="${rpy}"/>
+      </joint>
+      <!-- rpy_ee as in franka_description's fr3.urdf.xacro -->
+      <xacro:franka_robot
+        robot_type="${robot_type}"
+        arm_prefix="${side}_"
+        connected_to="${side}_base"
+        hand="${hand}"
+        ee_id="${ee_id}"
+        rpy_ee="0 0 ${-pi/4}"/>
+    </xacro:macro>
+
+    <xacro:fr3_on_table side="left" xyz="${left_xyz}" rpy="${left_rpy}"/>
+    <xacro:fr3_on_table side="right" xyz="${right_xyz}" rpy="${right_rpy}"/>
+  </xacro:macro>
+</robot>

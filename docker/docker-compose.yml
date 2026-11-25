@@ -1,13 +1,30 @@
+x-build: &build
+  context: ..
+  dockerfile: docker/Dockerfile
+  ssh:
+    - default
+
 services:
   # Data-only image with the descriptions, mounted read-only by other containers
-  # (e.g. revised_planning_server). Only built, never started:
+  # (e.g. revised_planning_server, move_group_server). Only built, never started:
   #   docker compose --profile descriptions build dual_fr3_cell_descriptions
   dual_fr3_cell_descriptions:
     build:
-      context: ..
+      <<: *build
       dockerfile: docker/descriptions.Dockerfile
-      ssh:
-        - default
     image: dual_fr3_cell_descriptions:jazzy
     profiles:
       - descriptions
+
+  # Headless ros2_control with mock hardware, robot_state_publisher and the controllers of both
+  # arms and hands (no MoveIt):  docker compose up dual_fr3_cell_mock
+  dual_fr3_cell_mock:
+    build: *build
+    image: dual_fr3_cell:jazzy
+    container_name: dual_fr3_cell_mock
+    network_mode: host
+    ipc: host
+    environment:
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+      - RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+    command: ros2 launch dual_fr3_cell_bringup bringup.launch.py

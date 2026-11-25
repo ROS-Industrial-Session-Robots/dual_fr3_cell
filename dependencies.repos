@@ -5,5 +5,5 @@ repositories:
     version: 2.9.0
   example_table_description:
     type: git
-    url: git@github.com:ISW-IPA-Collaboration/example_table_description.git
-    version: main
+    url: git@github.com:ROS-Industrial-Session-Robots/example_table_description.git
+    version: ros2
